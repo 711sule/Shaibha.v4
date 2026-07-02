@@ -6,6 +6,7 @@ import Customers from './pages/Customers'
 import CustomerLedger from './pages/CustomerLedger'
 import CustomerLedgerDetail from './pages/CustomerLedgerDetail'
 import Entries from './pages/Entries'
+import Cashbook from './pages/Cashbook'
 import Reports from './pages/Reports'
 import GoldCalculator from './pages/GoldCalculator'
 import ActivityLog from './pages/ActivityLog'
@@ -26,6 +27,7 @@ function App() {
           <Route path="customer-ledger" element={<CustomerLedger />} />
           <Route path="customer-ledger/:customerId" element={<CustomerLedgerDetail />} />
           <Route path="entries" element={<Entries />} />
+          <Route path="cashbook" element={<Cashbook />} />
           <Route path="reports" element={<Reports />} />
           <Route path="gold-calculator" element={<GoldCalculator />} />
           <Route path="activity-log" element={<ActivityLog />} />

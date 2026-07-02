@@ -3,8 +3,10 @@ import type { WorkshopSettings } from '../types/settings'
 import { defaultSettings, normalizeSettings } from '../types/settings'
 import { syncEntryToLedger, removeEntryFromLedger, clearLedger } from './ledgerService'
 import { getCurrentSessionUser } from './authService'
+import { loadCustomers } from './customerService'
 import { emitDataChanged } from './dataEvents'
 import { convertWeight, roundGoldValue } from '../utils/gold'
+import { addAutomaticCashbookEntryFromEntry, deleteAutomaticCashbookEntryByLinkedEntry, updateAutomaticCashbookEntryFromEntry } from './cashbookService'
 
 export const ENTRIES_STORAGE_KEY = 'shaibah_entries'
 export const SETTINGS_STORAGE_KEY = 'shaibah_settings'
@@ -132,6 +134,43 @@ export function updateEntry(entry: Entry, values: EntryFormValues, settings: Wor
   }
 }
 
+function syncCashbookForEntry(entry: Entry) {
+  const customer = loadCustomers().find((item) => item.id === entry.customerId)
+  const customerName = customer?.fullName ?? 'Unknown customer'
+
+  if (entry.direction === 'receive' && ['labour', 'both'].includes(entry.entryMode)) {
+    const labourAmount = Number(entry.labourAmount ?? 0)
+    const existing = updateAutomaticCashbookEntryFromEntry(
+      {
+        id: entry.id,
+        customerName,
+        labourAmount,
+        date: entry.date,
+        direction: entry.direction,
+        entryMode: entry.entryMode,
+      },
+      customerName,
+    )
+
+    if (!existing) {
+      addAutomaticCashbookEntryFromEntry(
+        {
+          id: entry.id,
+          customerName,
+          labourAmount,
+          date: entry.date,
+          direction: entry.direction,
+          entryMode: entry.entryMode,
+        },
+        customerName,
+      )
+    }
+    return
+  }
+
+  deleteAutomaticCashbookEntryByLinkedEntry(entry.id)
+}
+
 export function clearAllData() {
   if (typeof window === 'undefined') return
   window.localStorage.removeItem(ENTRIES_STORAGE_KEY)
@@ -166,6 +205,7 @@ export function addEntry(values: EntryFormValues, settings: WorkshopSettings): E
   entries.push(entry)
   saveEntries(entries)
   syncEntryToLedger(entry)
+  syncCashbookForEntry(entry)
   return entry
 }
 
@@ -178,6 +218,7 @@ export function updateExistingEntry(entry: Entry, values: EntryFormValues, setti
   }
   saveEntries(entries)
   syncEntryToLedger(updated)
+  syncCashbookForEntry(updated)
   return updated
 }
 
@@ -187,6 +228,7 @@ export function deleteEntry(entryId: string) {
   const nextEntries = entries.map((entry) => (entry.id === entryId ? { ...entry, isDeleted: true, deletedAt: new Date().toISOString(), deletedByName: actor?.fullName, deletedByUsername: actor?.username, deletedByRole: actor?.role } : entry))
   saveEntries(nextEntries)
   removeEntryFromLedger(entryId)
+  deleteAutomaticCashbookEntryByLinkedEntry(entryId)
 }
 
 export function duplicateEntry(entryId: string, settings: WorkshopSettings): Entry | null {

@@ -5,6 +5,7 @@ import type { Customer } from '../types/customer'
 import type { Entry } from '../types/entry'
 import type { LedgerEntry } from '../types/ledger'
 import type { WorkshopSettings } from '../types/settings'
+import type { CashbookEntry } from '../types/cashbook'
 import { loadSettings, saveSettings } from './entryService'
 import { getCurrentSessionUser, loadUsers, saveUsers, setCurrentSessionUser } from './authService'
 import type { AuthUser } from '../types/auth'
@@ -27,6 +28,7 @@ export interface BackupPayload {
   entries: Entry[]
   settings: WorkshopSettings
   ledger: LedgerEntry[]
+  cashbook: CashbookEntry[]
   notifications: Array<{
     id: string
     message: string
@@ -116,6 +118,21 @@ export function setLastBackupDate(value: string) {
   window.localStorage.removeItem(LEGACY_BACKUP_DATE_KEY)
 }
 
+function loadCashbookEntriesForBackup(): CashbookEntry[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem('shaibah_cashbook')
+    return raw ? (JSON.parse(raw) as CashbookEntry[]) : []
+  } catch {
+    return []
+  }
+}
+
+function saveCashbookEntriesForBackup(entries: CashbookEntry[]) {
+  if (typeof window === 'undefined') return
+  window.localStorage.setItem('shaibah_cashbook', JSON.stringify(entries))
+}
+
 export function buildBackupPayload(): BackupPayload {
   return {
     version: 1,
@@ -124,6 +141,7 @@ export function buildBackupPayload(): BackupPayload {
     entries: loadEntries(),
     settings: loadSettings(),
     ledger: loadLedger(),
+    cashbook: loadCashbookEntriesForBackup(),
     notifications: loadNotifications(),
     activityLog: loadActivityLog(),
     users: loadUsers(),
@@ -155,6 +173,7 @@ export function importBackupPayload(payload: BackupPayload) {
   saveEntries(payload.entries)
   saveSettings(payload.settings)
   saveLedger(payload.ledger)
+  saveCashbookEntriesForBackup(payload.cashbook)
   saveNotifications(payload.notifications)
   saveActivityLog(payload.activityLog)
   saveUsers(Array.isArray(payload.users) ? payload.users : loadUsers())
@@ -194,6 +213,7 @@ export function clearAllWorkspaceData() {
     'shaibah_ledger',
     'shaibah_notifications',
     'shaibah_activity_log',
+    'shaibah_cashbook',
     'shaibah_last_backup_date',
     'shaibah_gold_received',
   ]
