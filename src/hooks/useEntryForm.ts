@@ -15,6 +15,7 @@ export function useEntryForm(entry: Entry | null, settings: WorkshopSettings | n
     labourWeight21k: 0,
     labourRate: 0,
     labourAmount: 0,
+    labourPaymentReceived: false,
     vatEnabled: false,
     vatAmount: 0,
     invoiceEnabled: false,
@@ -36,6 +37,7 @@ export function useEntryForm(entry: Entry | null, settings: WorkshopSettings | n
         labourWeight21k: entry.labourWeight21k,
         labourRate: entry.labourRate,
         labourAmount: entry.labourAmount,
+        labourPaymentReceived: entry.labourPaymentReceived ?? false,
         vatEnabled: entry.vatEnabled,
         vatAmount: entry.vatAmount,
         invoiceEnabled: entry.invoiceEnabled,
@@ -93,6 +95,10 @@ export function useEntryForm(entry: Entry | null, settings: WorkshopSettings | n
         updated.vatAmount = labourAmount > 0 ? String(roundGoldValue(labourAmount * (settings.vatPercentage / 100))) : ''
       } else {
         updated.vatAmount = 0
+      }
+
+      if (!updated.invoiceEnabled) {
+        updated.invoiceNumber = ''
       }
 
       return updated

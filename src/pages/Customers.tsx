@@ -116,7 +116,7 @@ export default function Customers() {
     const labour = selectedCustomerLedger.reduce((sum, entry) => sum + Number(entry.labourAmount ?? 0), 0)
     const vat = selectedCustomerLedger.reduce((sum, entry) => sum + Number(entry.vatAmount ?? 0), 0)
     const grandTotal = selectedCustomerLedger.reduce((sum, entry) => sum + Number(entry.grandTotal ?? 0), 0)
-    const netBalance = goldReceived - goldGiven
+    const netBalance = goldGiven - goldReceived
 
     return {
       goldReceived,

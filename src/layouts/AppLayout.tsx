@@ -15,12 +15,12 @@ export function AppLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 transition-colors duration-200 dark:bg-[#020617] dark:text-slate-100" dir={dir}>
+    <div className="min-h-screen w-full overflow-x-hidden bg-white text-slate-900 transition-colors duration-200 dark:bg-[#020617] dark:text-slate-100" dir={dir}>
       <Topbar />
-      <div className="mx-auto flex min-h-[calc(100vh-88px)] max-w-[1500px] flex-col gap-4 px-3 py-4 sm:px-4 sm:py-5 lg:flex-row lg:items-start lg:gap-6 lg:px-6 lg:py-6">
+      <div className="mx-auto flex min-h-[calc(100vh-88px)] w-full max-w-[1560px] flex-col gap-4 px-3 py-4 sm:px-4 sm:py-5 lg:flex-row lg:items-start lg:gap-6 lg:px-6 lg:py-6">
         <Sidebar />
-        <main className="flex-1 overflow-x-hidden">
-          <div className="mx-auto w-full max-w-full">
+        <main className="flex-1 min-w-0 overflow-x-hidden">
+          <div className="mx-auto w-full max-w-full min-w-0">
             <Outlet />
           </div>
         </main>

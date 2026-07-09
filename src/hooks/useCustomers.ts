@@ -53,7 +53,9 @@ export function useCustomers() {
         return new Date(b[sortBy]).getTime() - new Date(a[sortBy]).getTime()
       }
 
-      return a[sortBy].localeCompare(b[sortBy])
+      const left = String(a[sortBy] ?? '').toLowerCase()
+      const right = String(b[sortBy] ?? '').toLowerCase()
+      return left.localeCompare(right)
     })
   }, [customers, search, sortBy])
 

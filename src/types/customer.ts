@@ -1,11 +1,11 @@
 import { z } from 'zod'
 
 export const customerSchema = z.object({
-  fullName: z.string().min(2, 'Full name is required'),
-  phoneNumber: z.string().min(7, 'Phone number is required'),
-  whatsappNumber: z.string().min(7, 'WhatsApp number is required'),
-  address: z.string().min(5, 'Address is required'),
-  city: z.string().min(2, 'City is required'),
+  fullName: z.string().trim().min(2, 'Full name is required'),
+  phoneNumber: z.string().trim().optional().or(z.literal('')),
+  whatsappNumber: z.string().trim().optional().or(z.literal('')),
+  address: z.string().trim().optional().or(z.literal('')),
+  city: z.string().trim().optional().or(z.literal('')),
   notes: z.string().optional(),
   photo: z.string().optional(),
 })

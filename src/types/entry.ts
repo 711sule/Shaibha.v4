@@ -21,6 +21,7 @@ export const entrySchema = z.object({
   labourWeight21k: z.union([z.string(), z.coerce.number()]).optional(),
   labourRate: z.union([z.string(), z.coerce.number()]).optional(),
   labourAmount: z.union([z.string(), z.coerce.number()]).optional(),
+  labourPaymentReceived: z.boolean().default(false),
   vatEnabled: z.boolean().default(false),
   vatAmount: z.union([z.string(), z.coerce.number()]).optional(),
   invoiceEnabled: z.boolean().default(false),

@@ -276,7 +276,7 @@ export default function Reports() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full text-left text-sm">
+            <table className="min-w-[860px] w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-slate-700 dark:text-slate-200">
                   <th className="px-3 py-3 text-[0.95rem]">{t('common.date')}</th>

@@ -48,6 +48,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
       labourWeight21k: 0,
       labourRate: 0,
       labourAmount: 0,
+      labourPaymentReceived: false,
       vatEnabled: false,
       vatAmount: 0,
       invoiceEnabled: false,
@@ -59,6 +60,24 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
 
   const { formData, updateField, calculateGrandTotal } = useEntryForm(entry, settings)
   const navigate = useNavigate()
+
+  const handleToggleFieldChange = (field: 'vatEnabled' | 'invoiceEnabled', value: boolean) => {
+    if (field === 'vatEnabled') {
+      updateField('vatEnabled', value)
+      setValue('vatEnabled', value)
+      if (!value) {
+        updateField('vatAmount', 0)
+        setValue('vatAmount', 0)
+      }
+    } else {
+      updateField('invoiceEnabled', value)
+      setValue('invoiceEnabled', value)
+      if (!value) {
+        updateField('invoiceNumber', '')
+        setValue('invoiceNumber', '')
+      }
+    }
+  }
   const [customerQuery, setCustomerQuery] = useState('')
   const [viewerOpen, setViewerOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -92,6 +111,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
       labourWeight21k: entry?.labourWeight21k ?? 0,
       labourRate: entry?.labourRate ?? 0,
       labourAmount: entry?.labourAmount ?? 0,
+      labourPaymentReceived: entry?.labourPaymentReceived ?? false,
       vatEnabled: entry?.vatEnabled ?? false,
       vatAmount: entry?.vatAmount ?? 0,
       invoiceEnabled: entry?.invoiceEnabled ?? false,
@@ -204,6 +224,12 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
       handleFieldChange('invoiceNumber', generateInvoiceNumber())
     }
   }, [formData.invoiceEnabled, formData.invoiceNumber])
+
+  useEffect(() => {
+    if (!formData.invoiceEnabled) {
+      setValue('invoiceNumber', '')
+    }
+  }, [formData.invoiceEnabled, setValue])
 
   const handleFormSubmit = (values: EntryFormValues) => {
     if (isSubmitting) return
@@ -332,17 +358,21 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
               </div>
             </div>
           </div>
+          <label className="mt-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+            <input type="checkbox" checked={Boolean(formData.labourPaymentReceived)} onChange={(event) => handleFieldChange('labourPaymentReceived', event.target.checked)} className="h-4 w-4 rounded" />
+            <span>{t('entryForm.labourPaymentReceived')}</span>
+          </label>
         </div>
       )}
 
       <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
         <div className="grid gap-3 md:grid-cols-2">
           <label className="flex items-center gap-3">
-            <input type="checkbox" checked={Boolean(formData.vatEnabled)} onChange={(event) => handleFieldChange('vatEnabled', event.target.checked)} className="h-4 w-4 rounded" />
+            <input type="checkbox" checked={Boolean(formData.vatEnabled)} onChange={(event) => handleToggleFieldChange('vatEnabled', event.target.checked)} className="h-4 w-4 rounded" />
             <span className="text-sm text-slate-700">{t('entryForm.enableVat')} ({settings?.vatPercentage ?? 15}%)</span>
           </label>
           <label className="flex items-center gap-3">
-            <input type="checkbox" checked={Boolean(formData.invoiceEnabled)} onChange={(event) => handleFieldChange('invoiceEnabled', event.target.checked)} className="h-4 w-4 rounded" />
+            <input type="checkbox" checked={Boolean(formData.invoiceEnabled)} onChange={(event) => handleToggleFieldChange('invoiceEnabled', event.target.checked)} className="h-4 w-4 rounded" />
             <span className="text-sm text-slate-700">{t('entryForm.enableInvoice')}</span>
           </label>
         </div>

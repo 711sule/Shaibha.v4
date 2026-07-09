@@ -43,8 +43,8 @@ export function Topbar() {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white px-3 py-3 backdrop-blur-xl dark:border-slate-700/80 dark:bg-[#0f172a] sm:px-4 lg:px-6">
-        <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
@@ -61,7 +61,7 @@ export function Topbar() {
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 sm:gap-3">
             <div className="relative hidden w-full max-w-[280px] items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-slate-500 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 md:flex">
               <Search className="h-4 w-4" />
               <input type="search" placeholder="Search records" className="w-full bg-transparent text-sm outline-none" />
@@ -76,7 +76,7 @@ export function Topbar() {
             <button
               type="button"
               onClick={() => setLanguage(language === 'en' ? 'ur' : 'en')}
-              className="hidden rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 sm:inline-flex"
+              className="inline-flex shrink-0 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
               {t('common.englishUrdu')}
             </button>
@@ -129,6 +129,17 @@ export function Topbar() {
               <X className="h-4 w-4" />
             </button>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setLanguage(language === 'en' ? 'ur' : 'en')
+              setMobileNavOpen(false)
+            }}
+            className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+          >
+            <span>{t('common.englishUrdu')}</span>
+            <span className="text-xs uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">{language === 'en' ? 'EN' : 'UR'}</span>
+          </button>
           <nav className="space-y-1.5">
             {navigation.map((item) => (
               <NavLink

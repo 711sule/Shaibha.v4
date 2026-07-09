@@ -41,7 +41,7 @@ export default function CustomerLedgerDetail() {
       .reduce<Array<(typeof transactions)[number] & { runningBalance: number }>>((acc, transaction) => {
         const previousBalance = acc.length ? acc[acc.length - 1].runningBalance : 0
         const runningBalance =
-          transaction.direction === 'receive'
+          transaction.direction === 'give'
             ? previousBalance + transaction.weight21k
             : previousBalance - transaction.weight21k
 

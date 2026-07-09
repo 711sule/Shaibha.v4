@@ -10,7 +10,7 @@ export function parseGoldValue(value: string | number | null | undefined): numbe
 }
 
 export function roundGoldValue(value: number): number {
-  return Number(value)
+  return Number(Number(value).toFixed(3))
 }
 
 export function formatGoldValue(value: string | number | null | undefined): string {

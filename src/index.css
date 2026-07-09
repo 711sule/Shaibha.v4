@@ -27,17 +27,38 @@ html.dark #root {
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   min-height: 100vh;
+  min-height: 100dvh;
   background: #ffffff;
   color: #111827;
   transition: background-color 0.25s ease, color 0.25s ease;
   font-size: 1rem;
   line-height: 1.6;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+body.modal-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+html.modal-open {
+  overflow: hidden;
+  touch-action: none;
 }
 
 html.dark body {
@@ -46,7 +67,10 @@ html.dark body {
 }
 
 #root {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 a {
@@ -78,6 +102,25 @@ input,
 textarea,
 select {
   font: inherit;
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+input[type='search'],
+input[type='date'],
+input[type='number'],
+input[type='email'],
+input[type='tel'] {
+  font-size: 16px !important;
+  min-height: 44px;
+  max-width: 100%;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: auto;
 }
 
 html.app-large-text {
@@ -194,6 +237,33 @@ html.dark [class*="bg-amber-"] {
 }
 
 @layer base {
+  body {
+    overscroll-behavior-x: none;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .scroll-smooth-touch {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  [dir='rtl'] {
+    text-align: right;
+  }
+
+  [dir='rtl'] .text-left {
+    text-align: right;
+  }
+
+  [dir='rtl'] .text-right {
+    text-align: left;
+  }
+
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;

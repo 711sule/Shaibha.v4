@@ -79,7 +79,7 @@ export default function Dashboard() {
       goldGiven,
       labourTotal,
       vatTotal,
-      balance: goldReceived - goldGiven,
+      balance: goldGiven - goldReceived,
       todayEntries,
       monthLabour,
       monthGoldReceived,

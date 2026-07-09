@@ -43,6 +43,7 @@ export function syncEntryToLedger(entry: Entry) {
     labourWeight21k: Number(entry.labourWeight21k ?? 0),
     labourRate: Number(entry.labourRate ?? 0),
     labourAmount: Number(entry.labourAmount ?? 0),
+    labourPaymentReceived: Boolean(entry.labourPaymentReceived ?? false),
     vatEnabled: entry.vatEnabled,
     vatAmount: Number(entry.vatAmount ?? 0),
     invoiceEnabled: entry.invoiceEnabled,
@@ -94,11 +95,17 @@ export function calculateCustomerLedgerSummary(customerId: string): CustomerLedg
     } else {
       goldGivenTotal += entry.weight21k
     }
-    labourTotal += entry.labourAmount
+
+    if (entry.direction === 'give') {
+      labourTotal += entry.labourAmount
+    } else if (entry.direction === 'receive') {
+      labourTotal -= entry.labourAmount
+    }
+
     vatTotal += entry.vatAmount
   })
 
-  const balance = goldReceivedTotal - goldGivenTotal
+  const balance = goldGivenTotal - goldReceivedTotal
 
   return {
     customerId,

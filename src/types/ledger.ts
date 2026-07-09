@@ -11,6 +11,7 @@ export interface LedgerEntry {
   labourWeight21k: number
   labourRate: number
   labourAmount: number
+  labourPaymentReceived: boolean
   vatEnabled: boolean
   vatAmount: number
   invoiceEnabled: boolean

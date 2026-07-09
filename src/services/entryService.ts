@@ -72,6 +72,7 @@ export function createEntry(values: EntryFormValues, settings: WorkshopSettings)
     vatAmount = roundGoldValue(labourAmount * (settings.vatPercentage / 100))
   }
 
+  const invoiceNumber = values.invoiceEnabled ? values.invoiceNumber?.trim() || '' : ''
   const grandTotal = roundGoldValue(labourAmount + vatAmount)
 
   return {
@@ -85,10 +86,13 @@ export function createEntry(values: EntryFormValues, settings: WorkshopSettings)
     updatedByUsername: actor?.username,
     updatedByRole: actor?.role,
     ...values,
+    invoiceEnabled: Boolean(values.invoiceEnabled),
+    invoiceNumber,
+    vatEnabled: Boolean(values.vatEnabled),
+    vatAmount: values.vatEnabled ? vatAmount : 0,
     weight24k,
     weight21k,
     labourAmount,
-    vatAmount,
     grandTotal,
   }
 }
@@ -117,18 +121,22 @@ export function updateEntry(entry: Entry, values: EntryFormValues, settings: Wor
     vatAmount = roundGoldValue(labourAmount * (settings.vatPercentage / 100))
   }
 
+  const invoiceNumber = values.invoiceEnabled ? values.invoiceNumber?.trim() || '' : ''
   const grandTotal = roundGoldValue(labourAmount + vatAmount)
 
   return {
     ...entry,
     ...values,
+    invoiceEnabled: Boolean(values.invoiceEnabled),
+    invoiceNumber,
+    vatEnabled: Boolean(values.vatEnabled),
+    vatAmount: values.vatEnabled ? vatAmount : 0,
     updatedByName: actor?.fullName,
     updatedByUsername: actor?.username,
     updatedByRole: actor?.role,
     weight24k,
     weight21k,
     labourAmount,
-    vatAmount,
     grandTotal,
     updatedAt: new Date().toISOString(),
   }

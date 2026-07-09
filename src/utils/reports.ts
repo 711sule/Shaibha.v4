@@ -178,7 +178,7 @@ export function buildReportPayload(
     return true
   })
   const summary = buildReportSummary(filteredByType)
-  summary.netGoldBalance = summary.total21kReceived - summary.total21kGiven
+  summary.netGoldBalance = summary.total21kGiven - summary.total21kReceived
 
   const customerName = filters.customerId
     ? customers.find((customer) => customer.id === filters.customerId)?.fullName ?? 'Selected customer'
